@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe - Challenge Your Friends</title>
+    <meta name="description" content="Play Tic-Tac-Toe with friends, track your scores, and climb the leaderboard!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">
+                <span class="logo-icon">⚡</span>
+                Tic-Tac-Toe
+            </h1>
+            <div class="header-actions">
+                <button id="leaderboardBtn" class="btn btn-secondary">
+                    <span class="icon">🏆</span>
+                    Leaderboard
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- User Selection Screen -->
+            <div id="userSelectionScreen" class="screen active">
+                <div class="card">
+                    <h2 class="card-title">Select Players</h2>
+                    
+                    <div class="player-selection">
+                        <div class="player-box">
+                            <h3 class="player-label">Player 1 (X)</h3>
+                            <select id="player1Select" class="player-select">
+                                <option value="">Select Player...</option>
+                            </select>
+                            <div class="or-divider">or</div>
+                            <div class="new-player-form">
+                                <input type="text" id="player1NewName" class="input" placeholder="Enter new player name">
+                                <button id="createPlayer1Btn" class="btn btn-small">Create Player</button>
+                            </div>
+                        </div>
+
+                        <div class="vs-divider">
+                            <span class="vs-text">VS</span>
+                        </div>
+
+                        <div class="player-box">
+                            <h3 class="player-label">Player 2 (O)</h3>
+                            <select id="player2Select" class="player-select">
+                                <option value="">Select Player...</option>
+                            </select>
+                            <div class="or-divider">or</div>
+                            <div class="new-player-form">
+                                <input type="text" id="player2NewName" class="input" placeholder="Enter new player name">
+                                <button id="createPlayer2Btn" class="btn btn-small">Create Player</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="startGameBtn" class="btn btn-primary btn-large" disabled>
+                        Start Game
+                    </button>
+                </div>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="gameScreen" class="screen">
+                <div class="game-container">
+                    <div class="game-header">
+                        <div class="player-info" id="player1Info">
+                            <div class="player-avatar">X</div>
+                            <div class="player-details">
+                                <div class="player-name"></div>
+                                <div class="player-score"></div>
+                            </div>
+                        </div>
+                        <div class="game-status">
+                            <div class="turn-indicator" id="turnIndicator"></div>
+                        </div>
+                        <div class="player-info" id="player2Info">
+                            <div class="player-avatar">O</div>
+                            <div class="player-details">
+                                <div class="player-name"></div>
+                                <div class="player-score"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="game-board" id="gameBoard">
+                        <div class="cell" data-index="0"></div>
+                        <div class="cell" data-index="1"></div>
+                        <div class="cell" data-index="2"></div>
+                        <div class="cell" data-index="3"></div>
+                        <div class="cell" data-index="4"></div>
+                        <div class="cell" data-index="5"></div>
+                        <div class="cell" data-index="6"></div>
+                        <div class="cell" data-index="7"></div>
+                        <div class="cell" data-index="8"></div>
+                    </div>
+
+                    <div class="game-actions">
+                        <button id="resetGameBtn" class="btn btn-secondary">Reset Game</button>
+                        <button id="newPlayersBtn" class="btn btn-secondary">Change Players</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Screen -->
+            <div id="leaderboardScreen" class="screen">
+                <div class="card leaderboard-card">
+                    <div class="card-header">
+                        <h2 class="card-title">🏆 Leaderboard</h2>
+                        <button id="closeLeaderboardBtn" class="btn btn-icon">✕</button>
+                    </div>
+                    
+                    <div class="leaderboard-content" id="leaderboardContent">
+                        <div class="loading">Loading...</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Game Result Modal -->
+        <div id="resultModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="resultTitle" class="modal-title"></h3>
+                </div>
+                <div class="modal-body">
+                    <div id="resultMessage" class="result-message"></div>
+                    <div id="resultStats" class="result-stats"></div>
+                </div>
+                <div class="modal-actions">
+                    <button id="playAgainBtn" class="btn btn-primary">Play Again</button>
+                    <button id="viewLeaderboardBtn" class="btn btn-secondary">View Leaderboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
